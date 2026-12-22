@@ -68,3 +68,24 @@ vim.api.nvim_create_user_command("R", function(opts)
   vim.api.nvim_set_option_value("swapfile", false, { buf = buf })
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
 end, { nargs = 1, complete = "command", bar = true, range = true })
+
+vim.api.nvim_create_user_command("Cwt", function(opts)
+  local branch = opts.args
+  local path
+
+  local lines = vim.fn.systemlist("git worktree list --porcelain")
+
+  for _, line in ipairs(lines) do
+    if line:match("^worktree ") then
+      path = line:sub(10)
+    elseif line == "branch refs/heads/" .. branch then
+      vim.api.nvim_set_current_dir(path)
+      return
+    end
+  end
+
+  vim.notify("Worktree not found: " .. branch, vim.log.levels.ERROR)
+end, {
+  nargs = 1,
+  desc = "Change directory to Git worktree by branch name",
+})

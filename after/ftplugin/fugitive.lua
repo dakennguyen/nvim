@@ -2,6 +2,7 @@ vim.cmd [[
   silent! unmap <buffer> *
   silent! unmap <buffer> -
 ]]
+vim.b["dispatch"] = "difit"
 
 vim.keymap.set("n", "<c-s>", "o", { buffer = true, remap = true, nowait = true })
 vim.keymap.set("n", "<c-v>", "gO", { buffer = true, remap = true, nowait = true })

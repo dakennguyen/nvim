@@ -171,3 +171,5 @@ vim.keymap.set("n", "<leader>v?", function()
     )
   )
 end, { desc = "Decrypt Ansible variable" })
+
+vim.cmd [[ nmap <leader>cd <Plug>(confcrypt-view) ]]
