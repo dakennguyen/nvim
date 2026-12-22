@@ -59,7 +59,7 @@ require("snacks").setup {
       end,
       restore_session = function(picker, item)
         local filepath = Snacks.picker.util.dir(item) .. "/Session.vim"
-        if not vim.loop.fs_stat(filepath) then
+        if not vim.uv.fs_stat(filepath) then
           vim.notify("No sessions", vim.log.levels.WARN)
           return
         end

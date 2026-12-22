@@ -2,7 +2,7 @@
 local function organize_imports()
   local params = {
     command = "pyright.organizeimports",
-    arguments = { vim.uri_from_bufnr(0) },
+    arguments = { vim.uri.from_buf(0) },
   }
 
   local clients = vim.lsp.get_clients {
@@ -10,11 +10,12 @@ local function organize_imports()
     name = "pyright",
   }
   for _, client in ipairs(clients) do
-    client.request("workspace/executeCommand", params, nil, 0)
+    client:request("workspace/executeCommand", params, nil, 0)
   end
 end
 
-local function set_python_path(path)
+local function set_python_path(opts)
+  local path = opts.args
   local clients = vim.lsp.get_clients {
     bufnr = vim.api.nvim_get_current_buf(),
     name = "pyright",
@@ -25,7 +26,7 @@ local function set_python_path(path)
     else
       client.config.settings = vim.tbl_deep_extend("force", client.config.settings, { python = { pythonPath = path } })
     end
-    client.notify("workspace/didChangeConfiguration", { settings = nil })
+    client:notify("workspace/didChangeConfiguration", { settings = nil })
   end
 end
 

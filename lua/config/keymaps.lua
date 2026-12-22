@@ -41,7 +41,15 @@ vim.keymap.set("", "gft", "<c-w>gf")
 
 -- macro
 vim.keymap.set("x", "@", '":norm @" . getcharstr() . "<cr>"', { expr = true })
-vim.keymap.set("n", "Q", repeatable("n", "<Plug>(RepeatableQ)", function() vim.cmd "normal! Q" end), { remap = true })
+vim.keymap.set(
+  "n",
+  "Q",
+  repeatable("n", "<Plug>(RepeatableQ)", function()
+    local reg = vim.fn.reg_recorded()
+    if reg ~= "" then vim.cmd.normal { vim.v.count1 .. "@" .. reg, bang = true } end
+  end),
+  { remap = true }
+)
 
 -- marks
 for i = string.byte "A", string.byte "z" do

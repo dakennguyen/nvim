@@ -1,22 +1,10 @@
-local id = vim.api.nvim_create_augroup("startup", {
-  clear = false,
-})
-
-local persistbuffer = function(bufnr)
-  bufnr = bufnr or vim.api.nvim_get_current_buf()
-  vim.fn.setbufvar(bufnr, "bufpersist", 1)
+local function persist_buffer()
+  if vim.bo.buftype == "" then vim.b.bufpersist = 1 end
 end
 
-vim.api.nvim_create_autocmd({ "BufRead" }, {
-  group = id,
-  pattern = { "*" },
-  callback = function()
-    vim.api.nvim_create_autocmd({ "InsertEnter", "BufModifiedSet" }, {
-      buffer = 0,
-      once = true,
-      callback = function() persistbuffer() end,
-    })
-  end,
+_G.augroup("DeleteUnusedBuffers", {
+  { event = "InsertEnter", callback = persist_buffer },
+  { event = "OptionSet", pattern = "modified", callback = persist_buffer },
 })
 
 vim.api.nvim_create_user_command("DeleteUnusedBuffers", function()
@@ -27,7 +15,8 @@ vim.api.nvim_create_user_command("DeleteUnusedBuffers", function()
       vim.bo[bufnr].buflisted
       and bufnr ~= curbufnr
       and vim.bo[bufnr].buftype ~= "terminal"
-      and (vim.fn.getbufvar(bufnr, "bufpersist") ~= 1)
+      and not vim.bo[bufnr].modified
+      and vim.b[bufnr].bufpersist ~= 1
     then
       vim.cmd("bd " .. tostring(bufnr))
     end

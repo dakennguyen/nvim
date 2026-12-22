@@ -21,6 +21,6 @@ end
 
 vim.keymap.set("n", "<space>ss", ":mksession!<CR>")
 vim.keymap.set("n", "<space>sq", ":mksession!<CR>:qa<CR>")
-vim.keymap.set("n", "<space>sr", ":mksession! | restart<CR>")
+vim.keymap.set("n", "<space>sr", "<cmd>restart<cr>")
 vim.keymap.set("n", "<space>sl", load_session, { silent = true })
 vim.keymap.set("n", "<space>sd", delete_session, { silent = true })
